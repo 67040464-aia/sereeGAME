@@ -1,0 +1,6 @@
+{
+  "name": "Magic Adventure",
+  "description": "ผจญภัยโลกเวทมนตร์ — เกมแฟนตาซีผจญภัยของนักเวทฝึกหัดในป่าเวทมนตร์ เก็บคริสตัล หลบมอนสเตอร์สุดน่ารัก และเดินทางสู่ปราสาทแห่งดวงดาว",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

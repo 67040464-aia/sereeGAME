@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Kanit", Georgia, serif;
+  --font-sans: "Kanit", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #080c16;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Engraved obsidian-slate & antique gold panel */
+.epic-panel {
+  background: linear-gradient(170deg, rgba(16, 23, 38, 0.92) 0%, rgba(9, 13, 22, 0.96) 100%);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(212, 175, 55, 0.42),
+    0 0 38px rgba(212, 175, 55, 0.1),
+    inset 0 1px 0 rgba(245, 208, 107, 0.32),
+    inset 0 -16px 34px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+}
+
+.epic-hud {
+  background: linear-gradient(180deg, rgba(15, 22, 36, 0.84) 0%, rgba(8, 12, 22, 0.88) 100%);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(212, 175, 55, 0.3),
+    inset 0 1px 0 rgba(245, 208, 107, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+/* Chiseled antique gold lettering */
+.title-ring-gold {
+  background: linear-gradient(180deg, #fff8d6 0%, #f5d06b 42%, #c9962b 78%, #8f6214 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(212, 175, 55, 0.38));
+}
+
+.title-ember {
+  background: linear-gradient(180deg, #fde68a 0%, #fb923c 55%, #dc2626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(249, 115, 22, 0.42));
+}
+
+/* Forged bronze-gold primary CTA button */
+.gold-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fde68a 0%, #d4af37 50%, #926815 100%);
+  color: #120d05;
+  box-shadow:
+    0 5px 0 #4d3507,
+    0 14px 30px rgba(212, 175, 55, 0.32),
+    inset 0 1.5px 0 rgba(255, 251, 225, 0.78);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease,
+    filter 140ms ease;
+}
+
+.gold-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.5) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.gold-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gold-cta:hover::after {
+  transform: translateX(120%);
+}
+
+.gold-cta:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #4d3507,
+    0 6px 14px rgba(212, 175, 55, 0.24),
+    inset 0 1px 0 rgba(255, 251, 225, 0.6);
+}
+
+/* Forged iron-and-ember retry CTA */
+.ember-cta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fdba74 0%, #ea580c 52%, #9a3412 100%);
+  color: #fff7ed;
+  box-shadow:
+    0 5px 0 #431407,
+    0 14px 30px rgba(234, 88, 12, 0.35),
+    inset 0 1.5px 0 rgba(255, 237, 213, 0.55);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease,
+    filter 140ms ease;
+}
+
+.ember-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.ember-cta:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #431407,
+    0 6px 14px rgba(234, 88, 12, 0.26);
+}
+
+/* Forged steel & gold touch controls */
+.game-touch-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.game-touch-dir {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.88) 0%, rgba(11, 16, 28, 0.94) 100%);
+  box-shadow:
+    0 5px 0 rgba(3, 6, 12, 0.95),
+    0 12px 24px rgba(0, 0, 0, 0.55),
+    0 0 0 1.5px rgba(212, 175, 55, 0.48),
+    inset 0 1.5px 0 rgba(226, 232, 240, 0.24);
+}
+
+.game-touch-dir[data-active="true"],
+.game-touch-dir:active {
+  transform: translateY(3px) scale(0.95);
+  background: linear-gradient(165deg, rgba(51, 65, 85, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%);
+  box-shadow:
+    0 2px 0 rgba(3, 6, 12, 0.95),
+    0 0 20px rgba(212, 175, 55, 0.4),
+    0 0 0 2px #f5d06b,
+    inset 0 2px 0 rgba(254, 240, 138, 0.35);
+}
+
+.game-touch-jump {
+  background: radial-gradient(circle at 34% 26%, #fef08a 0%, #d4af37 38%, #854d0e 84%, #451a03 100%);
+  color: #170d02;
+  box-shadow:
+    0 6px 0 rgba(36, 17, 2, 0.96),
+    0 12px 28px rgba(212, 175, 55, 0.38),
+    0 0 0 2px rgba(254, 240, 138, 0.8),
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.65);
+}
+
+.game-touch-jump[data-active="true"],
+.game-touch-jump:active {
+  transform: translateY(4px) scale(0.95);
+  box-shadow:
+    0 2px 0 rgba(36, 17, 2, 0.96),
+    0 0 26px rgba(251, 146, 60, 0.65),
+    0 0 0 2.5px #fef9c3,
+    inset 0 2px 0 rgba(255, 255, 255, 0.75);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popStar {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-25deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes dangerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.animate-shimmer-in {
+  animation: shimmerIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-star {
+  animation: popStar 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-danger-pulse {
+  animation: dangerPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-shimmer-in,
+  .animate-pop-star,
+  .animate-danger-pulse {
+    animation: none;
+  }
+}
